@@ -783,55 +783,6 @@ section { position: relative; z-index: 1; padding: 120px 6vw 60px; max-width: 11
 .al-paleta i { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -2px; border: 1px solid rgba(255,255,255,0.3); }
 
 /* ============================================================
-   MANIFESTO — recolhido
-   ============================================================ */
-#manifesto h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin-bottom: 24px; }
-
-.manifesto-box {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-card);
-  padding: 28px 30px;
-  position: relative;
-}
-
-.manifesto-text {
-  max-height: 110px;
-  overflow: hidden;
-  position: relative;
-  font-size: 1rem;
-  transition: max-height 0.6s ease;
-}
-
-.manifesto-text::after {
-  content: "";
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 60px;
-  background: linear-gradient(to bottom, transparent, var(--bg));
-  transition: opacity 0.4s ease;
-}
-
-.manifesto-box.aberto .manifesto-text { max-height: 2000px; }
-.manifesto-box.aberto .manifesto-text::after { opacity: 0; }
-
-#manifesto-toggle {
-  margin-top: 20px;
-  padding: 10px 22px;
-  border-radius: var(--radius-pill);
-  border: none;
-  background: var(--accent);
-  color: #fff;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: transform 0.2s ease, filter 0.2s ease;
-}
-
-#manifesto-toggle:hover { transform: translateY(-2px); filter: brightness(1.1); }
-
-/* ============================================================
    RODAPÉ
    ============================================================ */
 footer {
@@ -917,7 +868,6 @@ footer {
   <div class="nav-links">
     <a href="#sobre">Sobre</a>
     <a href="#entregas">Entregas</a>
-    <a href="#manifesto">Manifesto</a>
   </div>
   <button id="theme-toggle" aria-label="Alternar tema claro/escuro">🌗 Trocar tema</button>
 </nav>
@@ -1011,16 +961,6 @@ footer {
     </div>
   </section>
 
-  <!-- ===================== MANIFESTO ===================== -->
-  <section id="manifesto" class="reveal">
-    <h2>Manifesto</h2>
-    <div class="manifesto-box" id="manifesto-box">
-      <div class="manifesto-text">
-        <p>[MANIFESTO AQUI]</p>
-      </div>
-      <button id="manifesto-toggle">Ler manifesto completo</button>
-    </div>
-  </section>
 
 </main>
 
@@ -1164,19 +1104,6 @@ footer {
   digitarProximaLinha();
 })();
 
-/* ============================================================
-   5) MANIFESTO — expandir/recolher
-   ============================================================ */
-(function () {
-  const box = document.getElementById('manifesto-box');
-  const botao = document.getElementById('manifesto-toggle');
-
-  botao.addEventListener('click', function () {
-    const abrindo = !box.classList.contains('aberto');
-    box.classList.toggle('aberto');
-    botao.textContent = abrindo ? 'Recolher manifesto' : 'Ler manifesto completo';
-  });
-})();
 
 /* ============================================================
    6) GAME BOY DAS ENTREGAS + ÁLBUM
